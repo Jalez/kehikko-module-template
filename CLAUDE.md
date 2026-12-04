@@ -62,6 +62,40 @@ Write the test first. Starting `./run.sh` or `bun run dev` from a checkout
 registers that checkout with Kehikot on this computer when nothing else is
 registered under the id; `bun run stub` never does.
 
+## Merge requests
+
+- **One coherent change per branch and pull request**, cut from the latest
+  `main` and named `feat/...`, `fix/...`, `docs/...` and so on. Unrelated work
+  goes on its own branch.
+- **The agent opens the pull request itself** once the change is committed,
+  pushed and `bun test && bun run typecheck` pass. **It never merges**: that
+  stays the person's.
+- **The description has a fixed shape:**
+
+  ```markdown
+  ## TL;DR
+  <2-4 sentences: what changes for the person or the reviewer, and why>
+
+  ## Test plan
+  - [ ] <a checkable item a human can run through>
+
+  <details><summary>Implementation details</summary>
+
+  ...what moved where, how it was verified...
+
+  </details>
+
+  ## Release note
+  Kind: none
+  ```
+
+  `## Release note` is what the release gates read: `Kind: breaking | feature |
+  fix | none`. A change a person can see or use is never `none`; it comes with
+  the version bump and `notes/<version>.md` (see Releasing).
+- **A decision worth outliving the PR** goes in `docs/adr/NNNN-short-title.md`
+  (copy `docs/adr/0000-template.md`). An accepted ADR is not re-argued: a new
+  one supersedes it and the old one says so.
+
 ## Releasing
 
 Kehikot installs and updates this module from its GitHub releases, not from `main`.
