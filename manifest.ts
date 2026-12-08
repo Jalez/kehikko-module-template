@@ -5,7 +5,8 @@ import pkg from './package.json'
 /*
  * Who this module is. `bun run rename <name>` rewrites the id, the name, the
  * folder and the port the first time; after that they never change, because the
- * id names the folder its data is kept in (`<project>/.kehikot/example/`).
+ * id names the folder its data is kept in (`.kehikot/modules/example/` in each
+ * space's folder; `<project>/.kehikot/example/` before the project moved to the tree).
  */
 export const ID = 'kehikot.example'
 /** The module's version: package.json's, the one place it is written. A release is tagged with it. */
@@ -34,7 +35,7 @@ export const DECLARED: Manifest = manifestSchema.parse({
   version: VERSION,
   /* The format of what this module keeps under `.kehikot/`. Raise it only in
      the release that first writes data an older release cannot read. */
-  dataVersion: 1,
+  dataVersion: 2,
   summary: 'Short notes about the epic you are working on, filed under the parts you picked.',
   /* Where a host files this module in its list, most fitting first. The words are `TAGS` in the protocol. */
   tags: ['notes'],
@@ -54,8 +55,9 @@ export const DECLARED: Manifest = manifestSchema.parse({
   reacts: ['parts'],
   declares: {
     protocol: `>=${PROTOCOL} <${PROTOCOL + 1}`,
-    /* Only what is called. activity:report for `activity.set`: an open note is in the person's Inbox. */
-    uses: ['activity:report'],
+    /* Only what is called. activity:report for `activity.set`: an open note is in the person's Inbox.
+       spaces:read for `spaces.tree`: on the tree of spaces, which space keeps which notes. */
+    uses: ['activity:report', 'spaces:read'],
     /* True because this module keeps material and takes writes: the host frames it on its real
        origin, so its `/api` calls are same-origin and need no permissive CORS header. */
     storage: true,

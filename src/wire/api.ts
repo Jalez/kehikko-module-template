@@ -9,14 +9,15 @@ import type { Edit, Note } from '../../store.ts'
  */
 export interface Api {
   read(projectPath: string): Promise<Note[]>
-  edit(projectPath: string, edit: Edit): Promise<Note[]>
+  /** `space`: the ids of the space the person is in, root first; where a new note is filed on the tree of spaces. */
+  edit(projectPath: string, edit: Edit, space?: readonly string[]): Promise<Note[]>
 }
 
 export const api: Api = {
   async read(projectPath) {
     return answered(await ask<{ notes?: Note[] }>('./api/notes', { query: { projectPath } })).notes ?? []
   },
-  async edit(projectPath, edit) {
-    return answered(await ask<{ notes?: Note[] }>('./api/notes', { body: { projectPath, ...edit } })).notes ?? []
+  async edit(projectPath, edit, space = []) {
+    return answered(await ask<{ notes?: Note[] }>('./api/notes', { body: { projectPath, space, ...edit } })).notes ?? []
   },
 }

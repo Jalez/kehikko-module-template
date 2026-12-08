@@ -20,9 +20,13 @@ under the parts of the epic you had picked when you wrote them.
 
 ## Data
 
-<!-- Every file this module keeps, and where. Only ever under .kehikot/<folder>/. -->
-- `<project>/.kehikot/example/notes.json` — the notes, with the epic and parts
-  each was written under.
+<!-- Every file this module keeps, and where. Only ever under .kehikot/. -->
+- `notes.json` in each space's `modules/example/` — the notes written in that
+  space, with the epic and parts each was written under; Root's in
+  `<project>/.kehikot/modules/example/`, with `moved.json` (what moved in from
+  the flat file).
+- `<project>/.kehikot/example/notes.json` — every note, before the project moved
+  to the tree of spaces; kept after the move, untouched, for the person to remove.
 
 ## Try it
 

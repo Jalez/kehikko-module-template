@@ -26,6 +26,7 @@ function host(over: Partial<Host> = {}): Host {
     theme: 'light',
     header: () => {},
     activity: () => {},
+    context: null,
     ...over,
   }
 }

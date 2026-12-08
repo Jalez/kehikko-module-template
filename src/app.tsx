@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { pickedParts, type HeaderItem, type PressValue } from 'kehikot-module-protocol'
+import { pickedParts, spaceIdsOf, type HeaderItem, type PressValue } from 'kehikot-module-protocol'
 import { Cover, coverFor, useFocus, useServerStanding } from 'kehikot-module-protocol/client/react'
 
 import { HeaderMenus } from '@/components/header-menus'
@@ -128,7 +128,7 @@ function Notes({ host, api, showing }: { host: Host; api: Api; showing: Showing 
 
   const edit = (one: Edit) =>
     api
-      .edit(projectPath, one)
+      .edit(projectPath, one, spaceIdsOf(host.context?.space))
       .then((next) => {
         setNotes(next)
         setSaid(null)
