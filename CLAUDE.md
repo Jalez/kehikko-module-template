@@ -71,7 +71,9 @@ bun run stub                    # look at it, framed, without Kehikot
 
 Write the test first. Starting `./run.sh` or `bun run dev` from a checkout
 registers that checkout with Kehikot on this computer when nothing else is
-registered under the id; `bun run stub` never does.
+registered under the id; `bun run stub` never does, and neither does anything
+while the module still carries the template's id: name it first
+(`bun run rename <name>`).
 
 ## Merge requests
 

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import { originFor, registerAt } from 'kehikot-module-protocol/serve'
 
-import { unrenamed } from './dev/rename.ts'
+import { unrenamed } from './dev/template.ts'
 import { ID, PREFERRED_PORT } from './manifest.ts'
 
 /**
