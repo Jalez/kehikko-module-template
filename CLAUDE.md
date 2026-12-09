@@ -19,10 +19,19 @@ what follows is how THIS repository is built, and the rules a change here keeps.
 
 ## The rules
 
-- **Storage.** A project's data lives only under `<project>/.kehikot/<folder>/`,
-  built with the protocol's `moduleDir`/`moduleFile` in `store.ts`. No `data/`
-  folder, nothing under the home folder, nothing beside the code.
-  `test/storage-boundary.test.ts` and Kehikot's `check:storage` both fail on it.
+- **Storage.** A project's data lives only under its `.kehikot/`, built with the
+  protocol's `moduleDir`/`moduleFile` in `store.ts`. No `data/` folder, nothing
+  under the home folder, nothing beside the code. `test/storage-boundary.test.ts`
+  and Kehikot's `check:storage` both fail on it.
+- **The tree of spaces.** Once the host has moved a project to the tree
+  (`projectOnTree`, `context.storage`), each space keeps its own data in
+  `<space>/modules/<folder>/` (Root's is `.kehikot/modules/<folder>/`), written
+  with `ensureModuleDir` (never making a space's folder) and read through the
+  protocol's subtree core (`rooted`, `flatten`) over `spaces.tree`: the same walk
+  at every depth, Root included, never a walk of the folders. The flat
+  `.kehikot/<folder>/` moves in once with `copyIntoTree` (each epic's data to
+  `spaceOfHeld`), switched by `moved.json`, the old folder kept; raise
+  `dataVersion` in that release. `store.ts` is the pattern.
 - **The header is the host's to draw.** Declare items (`src/header.ts`), handle
   presses in one handler, own all the state, and declare the whole list again on
   every change. It is one row at 380, 280 and 200 pixels: short labels (`LABEL_FIT`).
