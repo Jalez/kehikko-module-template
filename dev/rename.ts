@@ -23,6 +23,10 @@ import { portOf, readRegistration, registryDir } from 'kehikot-module-protocol/s
 
 const ROOT = join(import.meta.dirname, '..')
 const FROM = { id: 'kehikot.example', pkg: 'kehikko-example', short: 'example', name: 'Example', port: 9500 }
+/** Whether `id` is still the template's own: a module that was never renamed. `register.ts` refuses to register one. */
+export function unrenamed(id: string): boolean {
+  return id === FROM.id
+}
 const NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 const SKIP = new Set(['node_modules', '.git', '.kehikot', 'dist'])
 /* These two spell the template's names on purpose, and keep them. */

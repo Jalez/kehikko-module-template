@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { freePort, namesFor, renamed } from '../dev/rename.ts'
+import { join } from 'node:path'
+
+import { freePort, namesFor, renamed, unrenamed } from '../dev/rename.ts'
 
 describe('bun run rename', () => {
   test('makes every name from the one word typed', () => {
@@ -31,6 +33,13 @@ describe('bun run rename', () => {
       'kept at <project>/.kehikot/reading-list/notes.json',
       'export const PREFERRED_PORT = 9530',
     ])
+  })
+
+  test('knows a module that was never renamed, which register.ts refuses', async () => {
+    expect(unrenamed('kehikot.example')).toBe(true)
+    expect(unrenamed(namesFor('reading-list').id)).toBe(false)
+    const register = await Bun.file(join(import.meta.dirname, '..', 'register.ts')).text()
+    expect(register).toContain('if (unrenamed(ID))')
   })
 
   test('takes the first free port on the ten-apart grid', () => {
