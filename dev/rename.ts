@@ -21,12 +21,14 @@ import { join, relative } from 'node:path'
 import { MODULE_ID, moduleFolder } from 'kehikot-module-protocol'
 import { portOf, readRegistration, registryDir } from 'kehikot-module-protocol/serve'
 
+import { TEMPLATE_ID } from './template.ts'
+
 const ROOT = join(import.meta.dirname, '..')
-const FROM = { id: 'kehikot.example', pkg: 'kehikko-example', short: 'example', name: 'Example', port: 9500 }
+const FROM = { id: TEMPLATE_ID, pkg: 'kehikko-example', short: 'example', name: 'Example', port: 9500 }
 const NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 const SKIP = new Set(['node_modules', '.git', '.kehikot', 'dist'])
-/* These two spell the template's names on purpose, and keep them. */
-const KEEP = new Set(['dev/rename.ts', 'test/rename.test.ts'])
+/* These spell the template's names on purpose, and keep them. */
+const KEEP = new Set(['dev/rename.ts', 'dev/template.ts', 'test/rename.test.ts'])
 const TEXT = /\.(?:ts|tsx|json|md|sh|css|yml|yaml|lock|toml)$|^\.gitignore$/
 
 /** Everything a module is called, from the one word a person typed. Throws with a sentence. */

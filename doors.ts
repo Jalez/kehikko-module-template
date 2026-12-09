@@ -12,14 +12,15 @@ import {
 } from 'kehikot-module-protocol/serve'
 
 import { DECLARED, ID, VERSION } from './manifest.ts'
-import { skillAt, skillDeclarations, serveFrom } from './skills.ts'
+import { isSkillPath, skillAt, skillDeclarations, serveFrom } from './skills.ts'
 import { FILE, editNotes, readNotes, type Edit, type Note, type TreeAt } from './store.ts'
 
 /**
  * Every door but the page, as one function: `answer` takes a request and returns
  * a status and a body, or `null` for "not ours, let Vite have it". `doors()` in
- * vite.config.ts is the only thing that touches a socket, which is what lets the
- * tests call this directly.
+ * vite.config.ts (the dev server) and `run()` in serve.ts (the built page) are
+ * the only things that touch a socket, which is what lets the tests call this
+ * directly.
  */
 
 /**
@@ -36,6 +37,9 @@ export const BUILD = establishBuild({ version: VERSION, dir: import.meta.dirname
 
 /** The manifest as served: the one in manifest.ts with the skills this module offers, for the origin it is on. */
 export const MANIFEST: Manifest = manifestSchema.parse({ ...DECLARED, declares: { ...DECLARED.declares, skills: skillDeclarations() } })
+
+/** The paths `answer` owns, mounted the same way by the dev server and by serve.ts. */
+export const ours = (path: string): boolean => path === '/healthz' || path === '/mcp' || path.startsWith('/api/') || isSkillPath(path)
 
 /** Say the origin this process really serves on, once it is listening: the skills' text and version follow. */
 export function servingAt(origin: string): void {

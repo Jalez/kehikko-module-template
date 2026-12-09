@@ -11,6 +11,8 @@ what follows is how THIS repository is built, and the rules a change here keeps.
 |---|---|
 | `manifest.ts` | Who the module is. `DECLARED`; the version is package.json's. |
 | `doors.ts` | Every door but the page: `/healthz`, `/mcp`, `/api/*`, the skills. Pure `answer()`; tests call it directly. |
+| `serve.ts`, `build.ts` | How it runs once installed: `bun run build` compiles the page into `dist/` and stamps the commit, and `serve.ts` (`start`) serves it on the same doors. A release ships that as its ready-built bundle. `start` never runs Vite: `bun run check:serving` fails it. |
+| `vite.config.ts` | The dev server (`bun run dev`, and `run.sh` in a checkout with no build of its commit). |
 | `store.ts` | The only code that touches project data. |
 | `skills.ts`, `plugin/skills/<name>/SKILL.md` | The Claude Code skills offered, served with the real origin filled in. |
 | `src/header.ts`, `src/inbox.ts` | What goes in the container's header and in the Inbox: pure functions of state. |
@@ -69,7 +71,9 @@ bun run stub                    # look at it, framed, without Kehikot
 
 Write the test first. Starting `./run.sh` or `bun run dev` from a checkout
 registers that checkout with Kehikot on this computer when nothing else is
-registered under the id; `bun run stub` never does.
+registered under the id; `bun run stub` never does, and neither does anything
+while the module still carries the template's id: name it first
+(`bun run rename <name>`).
 
 ## Merge requests
 

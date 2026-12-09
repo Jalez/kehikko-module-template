@@ -16,4 +16,9 @@ permissions:
 
 jobs:
   release:
+    # Not the push that creates main. A repository made from the template
+    # starts with the template's own commit, whose version is not this
+    # module's first release: tagging it would leave the first real merge at
+    # that version "already tagged" and never released.
+    if: ${{ !github.event.created }}
     uses: Jalez/kehikko-desktop/.github/workflows/module-release.yml@main
