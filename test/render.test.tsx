@@ -87,11 +87,14 @@ describe('the screen', () => {
     }
   })
 
-  test('alone, the page draws its own header; hosted, the host does', () => {
+  test('alone, or on a host that draws no header, the page draws its own header; else the host does', () => {
     render(<Screen host={host({ where: 'unhosted' })} api={fakeApi([])} />)
-    expect(screen.getByRole('button', { name: /View/ })).toBeDefined()
+    expect(screen.getByRole('button', { name: /^Menu/ })).toBeDefined()
     cleanup()
-    render(<Screen host={host()} api={fakeApi([])} />)
-    expect(screen.queryByRole('button', { name: /View/ })).toBeNull()
+    render(<Screen host={host({ drawsHeader: false })} api={fakeApi([])} />)
+    expect(screen.getByRole('button', { name: /^Menu/ })).toBeDefined()
+    cleanup()
+    render(<Screen host={host({ drawsHeader: true })} api={fakeApi([])} />)
+    expect(screen.queryByRole('button', { name: /^Menu/ })).toBeNull()
   })
 })
