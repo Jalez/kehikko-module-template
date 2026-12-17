@@ -1,0 +1,16 @@
+# Check a pull request's public text (title, description, commit messages, added
+# lines) for a path of somebody's computer, also when only the description is
+# edited, which ci.yml does not run on. A warning, never a failure: the shared
+# workflow says where such a path is and never repeats it.
+name: public-text
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  public-text:
+    uses: Jalez/kehikko-desktop/.github/workflows/public-text.yml@main
